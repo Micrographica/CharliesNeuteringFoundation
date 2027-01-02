@@ -1,142 +1,11 @@
-Index
- · HTML
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | Charlies Neutering Foundation</title>
-  <meta name="description" content="Micrographica: homepage.">
-  <style>
-    /* ---------- Theme: change these to restyle the whole site ---------- */
-    :root {
-      --sidebar-width: 240px;
-      --sidebar-bg: #1f2a36;
-      --sidebar-text: #c9d3dd;
-      --sidebar-hover: #2c3a4a;
-      --accent: #4fa3d1;
-      --page-bg: #f6f7f9;
-      --text: #1d232a;
-      --muted: #5b6672;
-      --card-bg: #ffffff;
-      --border: #e2e6ea;
-      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
- 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      font-family: var(--font);
-      color: var(--text);
-      background: var(--page-bg);
-      line-height: 1.6;
-      display: flex;
-      min-height: 100vh;
-    }
- 
-    /* ---------- Vertical banner (sidebar) ---------- */
-    .sidebar {
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      width: var(--sidebar-width);
-      background: var(--sidebar-bg);
-      color: var(--sidebar-text);
-      display: flex;
-      flex-direction: column;
-      padding: 28px 0;
-    }
-    .brand {
-      padding: 0 24px 24px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .brand a {
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .brand p {
-      margin: 4px 0 0;
-      font-size: 0.8rem;
-      color: var(--sidebar-text);
-      opacity: 0.75;
-    }
-    .nav { list-style: none; margin: 0; padding: 0; }
-    .nav a {
-      display: block;
-      padding: 12px 24px;
-      color: var(--sidebar-text);
-      text-decoration: none;
-      border-left: 3px solid transparent;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav a:hover,
-    .nav a:focus-visible {
-      background: var(--sidebar-hover);
-      color: #ffffff;
-      outline: none;
-    }
-    .nav a[aria-current="page"] {
-      color: #ffffff;
-      border-left-color: var(--accent);
-      background: var(--sidebar-hover);
-      font-weight: 600;
-    }
-    .sidebar-footer {
-      margin-top: auto;
-      padding: 0 24px;
-      font-size: 0.75rem;
-      opacity: 0.6;
-    }
- 
-    /* ---------- Main content ---------- */
-    .main {
-      margin-left: var(--sidebar-width);
-      flex: 1;
-      padding: 48px 56px;
-      max-width: 1000px;
-    }
-    .main h1 { margin: 0 0 8px; font-size: 2rem; }
-    .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 36px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 22px;
-    }
-    .card h2 { margin: 0 0 8px; font-size: 1.1rem; }
-    .card p { margin: 0 0 12px; color: var(--muted); }
-    .card a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .card a:hover { text-decoration: underline; }
- 
-    /* ---------- Small screens: banner moves to the top ---------- */
-    @media (max-width: 760px) {
-      body { flex-direction: column; }
-      .sidebar {
-        position: static;
-        width: 100%;
-        padding: 16px 0 0;
-      }
-      .brand { padding: 0 16px 12px; margin-bottom: 0; }
-      .nav { display: flex; overflow-x: auto; }
-      .nav a {
-        padding: 12px 16px;
-        border-left: none;
-        border-bottom: 3px solid transparent;
-        white-space: nowrap;
-      }
-      .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
-      .sidebar-footer { display: none; }
-      .main { margin-left: 0; padding: 28px 20px; }
-    }
-  </style>
+  <title>Home | Charlie Neutering Foundation</title>
+  <meta name="description" content="Charlie Neutering Foundation: homepage.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
  
@@ -144,7 +13,7 @@ Index
        and move aria-current="page" to that page's own link -->
   <nav class="sidebar" aria-label="Main navigation">
     <div class="brand">
-      <a href="index.html">Charlies Neutering Foundation</a>
+      <a href="index.html"><img src="images/logo.jpg" alt="">Charlie Neutering Foundation</a>
       <p>Tagline goes here</p>
     </div>
     <ul class="nav">
@@ -154,9 +23,12 @@ Index
       <li><a href="tbc_1.html">TBC 1</a></li>
       <li><a href="tbc_2.html">TBC 2</a></li>
     </ul>
-    <div class="sidebar-footer">&copy; 2026 Charlies Neutering Foundation</div>
   </nav>
  
+  <div class="content">
+  <header class="site-header">
+    <a class="donate-button" href="donate.html">Donate</a>
+  </header>
   <main class="main">
     <h1>Welcome</h1>
     <p class="lead">A short introduction to the site goes here.</p>
@@ -184,6 +56,30 @@ Index
       </section>
     </div>
   </main>
+
+  <!-- Footer: keep this block identical on every page -->
+  <footer class="site-footer">
+    <img src="images/logo-footer.jpg" alt="" width="120" height="120">
+    <div>
+      <h2>Charlie Neutering Foundation</h2>
+      <p>Placeholder: one sentence on the charity's purpose.</p>
+      <p>Charity number: [to be confirmed]</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Email: [to be confirmed]</p>
+      <p>Phone: [to be confirmed]</p>
+      <p>Address: [to be confirmed]</p>
+    </div>
+    <div>
+      <h2>Follow us</h2>
+      <!-- When ready, replace each line with: <p><a href="FULL ADDRESS">Facebook</a></p> -->
+      <p>Facebook: [link to be confirmed]</p>
+      <p>Instagram: [link to be confirmed]</p>
+    </div>
+    <p class="copyright">&copy; 2026 Charlie Neutering Foundation &middot; <a href="privacy.html">Privacy policy</a></p>
+  </footer>
+  </div>
  
 </body>
 </html>

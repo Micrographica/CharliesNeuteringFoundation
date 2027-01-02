@@ -1,0 +1,182 @@
+/* ---------- Theme: change these to restyle the whole site ---------- */
+:root {
+  --sidebar-width: 240px;
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #4a4038;
+  --sidebar-hover: #fbeee0;
+  --accent: #a8521a;
+  --page-bg: #fdf9f4;
+  --text: #2a221c;
+  --muted: #665a50;
+  --card-bg: #ffffff;
+  --border: #eadfd3;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+ 
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--page-bg);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+ 
+/* ---------- Vertical banner (sidebar) ---------- */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 0;
+  border-right: 1px solid var(--border);
+}
+.brand {
+  padding: 0 24px 24px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.brand a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+.brand p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--sidebar-text);
+  opacity: 0.75;
+}
+.nav { list-style: none; margin: 0; padding: 0; }
+.nav a {
+  display: block;
+  padding: 12px 24px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, color 0.15s;
+}
+.nav a:hover,
+.nav a:focus-visible {
+  background: var(--sidebar-hover);
+  color: var(--text);
+  outline: 2px solid transparent;
+}
+.nav a[aria-current="page"] {
+  color: var(--text);
+  border-left-color: var(--accent);
+  background: var(--sidebar-hover);
+  font-weight: 600;
+}
+ 
+/* ---------- Main content ---------- */
+.content {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.main {
+  width: 100%;
+  flex: 1;
+  padding: 8px 56px 48px;
+  max-width: 1000px;
+}
+.main h1 { margin: 0 0 8px; font-size: 2rem; }
+.lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 36px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+}
+.card h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 12px; color: var(--muted); }
+.card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.card a:hover { text-decoration: underline; }
+ 
+/* ---------- Small screens: banner moves to the top ---------- */
+@media (max-width: 760px) {
+  body { flex-direction: column; }
+  .sidebar {
+    position: static;
+    width: 100%;
+    padding: 16px 0 0;
+  }
+  .brand { padding: 0 16px 12px; margin-bottom: 0; }
+  .brand img { max-width: 130px; margin: 0 0 8px; }
+  .nav { display: flex; overflow-x: auto; }
+  .nav a {
+    padding: 12px 16px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+  .content { margin-left: 0; min-height: 0; }
+  .main { padding: 28px 20px; }
+}
+
+/* ---------- Inner pages ---------- */
+.stack { display: grid; gap: 20px; max-width: 720px; }
+.card p:last-child { margin-bottom: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px 48px;
+  padding: 32px 56px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.site-footer img { display: block; width: 120px; height: auto; }
+.site-footer > div { flex: 1 1 170px; }
+.site-footer h2 { margin: 0 0 8px; font-size: 1rem; color: var(--text); }
+.site-footer p { margin: 0 0 4px; }
+.site-footer .copyright { flex-basis: 100%; margin: 0; font-size: 0.8rem; }
+@media (max-width: 760px) {
+  .site-footer { padding: 28px 20px; }
+}
+.site-footer a { color: var(--accent); }
+
+/* ---------- Header with Donate button ---------- */
+.site-header { display: flex; justify-content: flex-end; padding: 24px 56px 0; }
+.donate-button {
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.donate-button:hover { background: #8a4213; }
+.donate-button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+@media (max-width: 760px) {
+  /* Sits beside the logo, at the top right of the page */
+  .site-header { position: absolute; top: 16px; right: 16px; padding: 0; }
+}
